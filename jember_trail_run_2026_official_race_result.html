@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Official Race Result - Jember Trail Run 2026 | Cahyo Nugroho</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Barlow Condensed untuk kesan sporty -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Barlow Condensed', 'sans-serif'],
+                    },
+                    colors: {
+                        trail: {
+                            orange: '#FC4C02',
+                            orangeHover: '#e04300',
+                            dark: '#0B0F19',
+                            card: '#111827',
+                            surface: '#1F2937',
+                            emerald: '#10B981',
+                            neon: '#A3E635',
+                        }
+                    },
+                    backgroundImage: {
+                        'grid-pattern': "linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px)",
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0B0F19;
+            color: #F3F4F6;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .bg-grid-size {
+            background-size: 28px 28px;
+        }
+        .glow-orange {
+            box-shadow: 0 0 25px -5px rgba(252, 76, 2, 0.35);
+        }
+        .glow-emerald {
+            box-shadow: 0 0 20px -5px rgba(16, 185, 129, 0.35);
+        }
+        /* Route SVG Glow Animation */
+        @keyframes pulseGlow {
+            0%, 100% { filter: drop-shadow(0 0 6px rgba(252, 76, 2, 0.8)); }
+            50% { filter: drop-shadow(0 0 12px rgba(252, 76, 2, 1)); }
+        }
+        .route-path-animated {
+            animation: pulseGlow 3s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-trail-orange selection:text-white">
+
+    <!-- Latar Belakang Gradasi & Grid Halus -->
+    <div class="fixed inset-0 bg-grid-pattern bg-grid-size pointer-events-none z-0"></div>
+    <div class="fixed top-0 left-1/2 -translate-x-1/2 w-[800px] h-[350px] bg-trail-orange/15 blur-[120px] rounded-full pointer-events-none z-0"></div>
+
+    <!-- Container Utama -->
+    <main class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-10 space-y-6 sm:space-y-8">
+
+        <!-- 1. HEADER / HERO BANNER -->
+        <header class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-trail-card via-[#151c2e] to-trail-dark border border-white/10 p-6 sm:p-10 shadow-2xl">
+            <div class="absolute -right-16 -top-16 w-64 h-64 bg-trail-orange/20 blur-[80px] rounded-full pointer-events-none"></div>
+            <div class="absolute right-6 bottom-6 opacity-5 pointer-events-none hidden sm:block">
+                <i data-lucide="mountain" class="w-48 h-48 text-white"></i>
+            </div>
+
+            <div class="relative z-10 flex flex-col gap-4">
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase bg-trail-orange text-white shadow-lg shadow-trail-orange/30">
+                        <i data-lucide="badge-check" class="w-3.5 h-3.5"></i>
+                        Race Result by Racelab
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white/10 text-gray-200 border border-white/10 backdrop-blur-sm">
+                        <i data-lucide="calendar" class="w-3.5 h-3.5 text-trail-orange"></i>
+                        20 Des 2026 • 06.00 WIB
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-white/10 text-gray-200 border border-white/10 backdrop-blur-sm">
+                        <i data-lucide="map-pin" class="w-3.5 h-3.5 text-trail-orange"></i>
+                        Jember, Jawa Timur
+                    </span>
+                </div>
+
+                <div>
+                    <h1 class="font-display font-extrabold text-4xl sm:text-6xl tracking-tight text-white uppercase leading-none">
+                        Jember Trail Run <span class="text-trail-orange">2026</span>
+                    </h1>
+                    <p class="mt-2 text-sm sm:text-base text-gray-400 max-w-2xl">
+                        Hasil pencatatan waktu resmi dan ringkasan performa lintasan kategori <strong class="text-gray-200">10K Trail</strong>.
+                    </p>
+                </div>
+            </div>
+        </header>
+
+        <!-- 2. KARTU PROFIL FINISHER -->
+        <section class="rounded-3xl bg-trail-card border border-white/10 p-5 sm:p-7 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div class="flex items-center gap-4 sm:gap-5">
+                <!-- Avatar / BIB Circle -->
+                <div class="relative flex-shrink-0 w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-trail-orange to-amber-600 flex flex-col items-center justify-center shadow-lg glow-orange">
+                    <span class="text-[10px] font-bold tracking-widest text-white/80 uppercase">BIB</span>
+                    <span class="font-display font-extrabold text-lg sm:text-xl text-white leading-none tracking-tight">M10018</span>
+                </div>
+
+                <div>
+                    <div class="flex flex-wrap items-center gap-2 mb-1">
+                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-trail-emerald/15 text-trail-emerald border border-trail-emerald/30 glow-emerald">
+                            <i data-lucide="check-circle-2" class="w-3 h-3"></i>
+                            Finisher • Finish Strong
+                        </span>
+                        <span class="text-xs font-medium text-gray-400 bg-white/5 px-2.5 py-0.5 rounded-full border border-white/5">
+                            Kategori 10K
+                        </span>
+                    </div>
+                    <h2 class="font-display font-bold text-2xl sm:text-3xl text-white tracking-wide uppercase">
+                        Cahyo Nugroho
+                    </h2>
+                    <p class="text-xs sm:text-sm text-gray-400 flex items-center gap-2 mt-0.5">
+                        <span>Chip Time: <strong class="text-white">01:16:26</strong></span>
+                        <span class="text-gray-600">•</span>
+                        <span>Jarak: <strong class="text-white">11.22 km</strong></span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Tombol Aksi -->
+            <div class="flex flex-wrap items-center gap-3 w-full md:w-auto">
+                <button onclick="openResultModal()" class="flex-1 md:flex-initial inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold text-sm transition-all active:scale-95 cursor-pointer">
+                    <i data-lucide="file-text" class="w-4 h-4 text-trail-emerald"></i>
+                    Race Result
+                </button>
+                <button onclick="shareResult()" class="flex-1 md:flex-initial inline-flex items-center justify-center gap-2 px-6 py-3 rounded-xl bg-trail-orange hover:bg-trail-orangeHover text-white font-semibold text-sm transition-all active:scale-95 shadow-lg shadow-trail-orange/25 cursor-pointer">
+                    <i data-lucide="share-2" class="w-4 h-4"></i>
+                    Bagikan Hasil
+                </button>
+            </div>
+        </section>
+
+        <!-- 3. GRID STATISTIK UTAMA DENGAN TOGGLE SUMBER DATA -->
+        <section class="space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-1">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="activity" class="w-5 h-5 text-trail-orange"></i>
+                    <h3 class="font-display font-bold text-xl sm:text-2xl uppercase tracking-wide text-white">Statistik Performa</h3>
+                </div>
+
+                <!-- Toggle Perangkat / Jam vs Strava -->
+                <div class="inline-flex p-1 rounded-xl bg-trail-card border border-white/10 self-start sm:self-auto">
+                    <button id="btn-source-device" onclick="setSource('device')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all bg-trail-orange text-white shadow cursor-pointer">
+                        Perangkat / Jam
+                    </button>
+                    <button id="btn-source-strava" onclick="setSource('strava')" class="px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-gray-400 hover:text-white cursor-pointer">
+                        Data Strava
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grid Cards -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4">
+                <!-- Jarak -->
+                <div class="rounded-2xl bg-trail-card border border-white/10 p-4 sm:p-5 hover:border-trail-orange/40 transition-colors">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-medium text-gray-400">Jarak Tempuh</span>
+                        <i data-lucide="route" class="w-4 h-4 text-trail-orange"></i>
+                    </div>
+                    <div id="stat-distance" class="font-display font-extrabold text-3xl sm:text-4xl text-white">11.22 <span class="text-base font-sans font-medium text-gray-400">km</span></div>
+                    <div id="note-distance" class="text-[11px] text-gray-500 mt-1">Strava: 11.21 km</div>
+                </div>
+
+                <!-- Waktu Lomba -->
+                <div class="rounded-2xl bg-trail-card border border-white/10 p-4 sm:p-5 hover:border-trail-orange/40 transition-colors">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-medium text-gray-400">Waktu Lomba</span>
+                        <i data-lucide="timer" class="w-4 h-4 text-trail-orange"></i>
+                    </div>
+                    <div id="stat-time" class="font-display font-extrabold text-3xl sm:text-4xl text-white">01:16:26</div>
+                    <div id="note-time" class="text-[11px] text-gray-500 mt-1">Chip Time / Olahraga</div>
+                </div>
+
+                <!-- Pace Rata-rata -->
+                <div class="rounded-2xl bg-trail-card border border-white/10 p-4 sm:p-5 hover:border-trail-orange/40 transition-colors">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-medium text-gray-400">Pace Rata-rata</span>
+                        <i data-lucide="gauge" class="w-4 h-4 text-trail-orange"></i>
+                    </div>
+                    <div id="stat-pace" class="font-display font-extrabold text-3xl sm:text-4xl text-white">06'48"<span class="text-sm font-sans font-medium text-gray-400">/km</span></div>
+                    <div id="note-pace" class="text-[11px] text-gray-500 mt-1">Strava: 6:49 /km</div>
+                </div>
+
+                <!-- GAP -->
+                <div class="rounded-2xl bg-trail-card border border-white/10 p-4 sm:p-5 hover:border-trail-emerald/40 transition-colors">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-medium text-gray-400">GAP (Adjusted)</span>
+                        <i data-lucide="trending-up" class="w-4 h-4 text-trail-emerald"></i>
+                    </div>
+                    <div class="font-display font-extrabold text-3xl sm:text-4xl text-trail-emerald">06'01"<span class="text-sm font-sans font-medium text-gray-400">/km</span></div>
+                    <div class="text-[11px] text-gray-500 mt-1">Pace Terbaik: 03'42"/km</div>
+                </div>
+
+                <!-- Elevation Gain -->
+                <div class="rounded-2xl bg-trail-card border border-white/10 p-4 sm:p-5 hover:border-trail-orange/40 transition-colors">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-medium text-gray-400">Kenaikan Elevasi</span>
+                        <i data-lucide="mountain-snow" class="w-4 h-4 text-amber-400"></i>
+                    </div>
+                    <div id="stat-elev-gain" class="font-display font-extrabold text-3xl sm:text-4xl text-white">447 <span class="text-base font-sans font-medium text-gray-400">m</span></div>
+                    <div id="note-elev-gain" class="text-[11px] text-gray-500 mt-1">Strava: 340 m</div>
+                </div>
+
+                <!-- Elevation Loss -->
+                <div class="rounded-2xl bg-trail-card border border-white/10 p-4 sm:p-5 hover:border-trail-orange/40 transition-colors">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-medium text-gray-400">Kehilangan Elevasi</span>
+                        <i data-lucide="arrow-down-right" class="w-4 h-4 text-sky-400"></i>
+                    </div>
+                    <div class="font-display font-extrabold text-3xl sm:text-4xl text-white">448 <span class="text-base font-sans font-medium text-gray-400">m</span></div>
+                    <div class="text-[11px] text-gray-500 mt-1">Lintasan Loop Seimbang</div>
+                </div>
+
+                <!-- Detak Jantung -->
+                <div class="rounded-2xl bg-trail-card border border-white/10 p-4 sm:p-5 hover:border-rose-500/40 transition-colors">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-medium text-gray-400">Detak Jantung</span>
+                        <i data-lucide="heart-pulse" class="w-4 h-4 text-rose-500"></i>
+                    </div>
+                    <div class="font-display font-extrabold text-3xl sm:text-4xl text-white">181 <span class="text-base font-sans font-medium text-gray-400">bpm</span></div>
+                    <div class="text-[11px] text-rose-400 mt-1 font-medium">Maksimum: 206 bpm</div>
+                </div>
+
+                <!-- Kalori -->
+                <div class="rounded-2xl bg-trail-card border border-white/10 p-4 sm:p-5 hover:border-trail-neon/40 transition-colors">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-xs font-medium text-gray-400">Kalori Terbakar</span>
+                        <i data-lucide="flame" class="w-4 h-4 text-trail-neon"></i>
+                    </div>
+                    <div class="font-display font-extrabold text-3xl sm:text-4xl text-white">1.093 <span class="text-base font-sans font-medium text-gray-400">kkal</span></div>
+                    <div class="text-[11px] text-gray-500 mt-1">Energi Total Lomba</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. GRAFIK PROFIL PACE & PETA RUTE -->
+        <section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            
+            <!-- Grafik Pace & Zona Detak Jantung (2 Kolom di Desktop) -->
+            <div class="lg:col-span-2 space-y-6">
+                <!-- Grafik Profil Tempo / Pace -->
+                <div class="rounded-3xl bg-trail-card border border-white/10 p-5 sm:p-6 shadow-xl">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <div>
+                            <h3 class="font-display font-bold text-xl uppercase tracking-wide text-white flex items-center gap-2">
+                                <i data-lucide="line-chart" class="w-5 h-5 text-sky-400"></i>
+                                Profil Tempo (Pace)
+                            </h3>
+                            <p class="text-xs text-gray-400">Simulasi tren pace sepanjang durasi 00:00 hingga 01:16:26</p>
+                        </div>
+                        <div class="flex items-center gap-3 text-xs">
+                            <div class="px-2.5 py-1 rounded-lg bg-white/5 border border-white/5">
+                                Rata²: <strong class="text-white">06'48"</strong>
+                            </div>
+                            <div class="px-2.5 py-1 rounded-lg bg-trail-orange/15 border border-trail-orange/30 text-trail-orange">
+                                Terbaik: <strong>03'42"</strong>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="relative w-full h-56 sm:h-64">
+                        <canvas id="paceChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Ringkasan Zona Detak Jantung -->
+                <div class="rounded-3xl bg-trail-card border border-white/10 p-5 sm:p-6 shadow-xl">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <h3 class="font-display font-bold text-xl uppercase tracking-wide text-white flex items-center gap-2">
+                            <i data-lucide="heart" class="w-5 h-5 text-rose-500"></i>
+                            Ringkasan Detak Jantung
+                        </h3>
+                        <span class="text-xs font-semibold text-rose-400 bg-rose-500/10 border border-rose-500/20 px-2.5 py-1 rounded-full">
+                            Intensitas Tinggi (Trail Effort)
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4 mb-5">
+                        <div class="p-3.5 rounded-2xl bg-trail-dark/60 border border-white/5">
+                            <div class="text-xs text-gray-400">Rata-rata BPM</div>
+                            <div class="font-display font-extrabold text-3xl text-white">181 <span class="text-sm font-sans text-gray-400 font-normal">bpm</span></div>
+                        </div>
+                        <div class="p-3.5 rounded-2xl bg-trail-dark/60 border border-white/5">
+                            <div class="text-xs text-gray-400">Maksimum BPM</div>
+                            <div class="font-display font-extrabold text-3xl text-rose-400">206 <span class="text-sm font-sans text-gray-400 font-normal">bpm</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Bar Zona HR -->
+                    <div class="space-y-2.5">
+                        <div class="flex justify-between text-xs text-gray-400">
+                            <span>Zona 3 (Aerobik)</span>
+                            <span>12%</span>
+                        </div>
+                        <div class="w-full h-2 rounded-full bg-white/5 overflow-hidden">
+                            <div class="h-full bg-emerald-400 rounded-full" style="width: 12%"></div>
+                        </div>
+
+                        <div class="flex justify-between text-xs text-gray-400">
+                            <span>Zona 4 (Threshold / Ambang)</span>
+                            <span>56%</span>
+                        </div>
+                        <div class="w-full h-2 rounded-full bg-white/5 overflow-hidden">
+                            <div class="h-full bg-amber-400 rounded-full" style="width: 56%"></div>
+                        </div>
+
+                        <div class="flex justify-between text-xs text-gray-400">
+                            <span>Zona 5 (VO2 Max / Puncak)</span>
+                            <span>32%</span>
+                        </div>
+                        <div class="w-full h-2 rounded-full bg-white/5 overflow-hidden">
+                            <div class="h-full bg-rose-500 rounded-full" style="width: 32%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. KARTU PETA RUTE (ROUTE MAP CARD) -->
+            <div class="rounded-3xl bg-trail-card border border-white/10 p-5 sm:p-6 shadow-xl flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="font-display font-bold text-xl uppercase tracking-wide text-white flex items-center gap-2">
+                            <i data-lucide="map" class="w-5 h-5 text-trail-orange"></i>
+                            Peta Rute Trail
+                        </h3>
+                        <span class="text-[11px] font-bold tracking-wider uppercase text-trail-orange bg-trail-orange/10 px-2 py-0.5 rounded-full">LOOP 11K</span>
+                    </div>
+                    <p class="text-xs text-gray-400 mb-4">Lintasan memanjang ke utara-barat laut dengan elevasi menantang & lekukan balik di selatan-timur.</p>
+                </div>
+
+                <!-- Ilustrasi SVG Rute Menyerupai Data Strava -->
+                <div class="relative w-full aspect-[4/5] rounded-2xl bg-[#070a10] border border-white/10 overflow-hidden bg-grid-pattern bg-grid-size flex items-center justify-center p-4">
+                    <svg viewBox="0 0 300 420" class="w-full h-full max-w-[260px]" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Jalur Glow Bawah -->
+                        <path d="M 162 355 
+                                 C 155 340, 148 335, 138 340
+                                 C 128 332, 136 310, 125 298
+                                 C 130 280, 128 265, 132 250
+                                 C 135 235, 145 232, 138 220
+                                 C 128 205, 120 185, 114 168
+                                 C 108 152, 95 140, 96 125
+                                 C 97 110, 82 95, 70 80
+                                 C 58 65, 50 48, 56 35
+                                 C 64 20, 85 26, 98 42
+                                 C 110 58, 124 72, 130 88
+                                 C 142 98, 150 112, 152 130
+                                 C 162 142, 165 162, 174 176
+                                 C 184 185, 188 205, 182 222
+                                 C 192 238, 210 242, 224 232
+                                 C 238 220, 245 202, 250 218
+                                 C 256 234, 260 250, 252 268
+                                 C 245 282, 242 298, 234 310
+                                 C 220 318, 200 312, 186 322
+                                 C 174 330, 174 345, 162 355 Z" 
+                              stroke="#FC4C02" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" class="route-path-animated opacity-40" />
+
+                        <!-- Jalur Utama Oranye Menyala -->
+                        <path d="M 162 355 
+                                 C 155 340, 148 335, 138 340
+                                 C 128 332, 136 310, 125 298
+                                 C 130 280, 128 265, 132 250
+                                 C 135 235, 145 232, 138 220
+                                 C 128 205, 120 185, 114 168
+                                 C 108 152, 95 140, 96 125
+                                 C 97 110, 82 95, 70 80
+                                 C 58 65, 50 48, 56 35
+                                 C 64 20, 85 26, 98 42
+                                 C 110 58, 124 72, 130 88
+                                 C 142 98, 150 112, 152 130
+                                 C 162 142, 165 162, 174 176
+                                 C 184 185, 188 205, 182 222
+                                 C 192 238, 210 242, 224 232
+                                 C 238 220, 245 202, 250 218
+                                 C 256 234, 260 250, 252 268
+                                 C 245 282, 242 298, 234 310
+                                 C 220 318, 200 312, 186 322
+                                 C 174 330, 174 345, 162 355 Z" 
+                              stroke="#FC4C02" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+
+                        <!-- Titik Start / Finish -->
+                        <circle cx="162" cy="355" r="8" fill="#10B981" stroke="#070a10" stroke-width="2.5" />
+                        <text x="162" y="382" text-anchor="middle" fill="#10B981" font-family="Barlow Condensed, sans-serif" font-weight="700" font-size="13" letter-spacing="1">START / FINISH</text>
+                        
+                        <!-- Titik Puncak (Turnaround) -->
+                        <circle cx="64" cy="35" r="5" fill="#F59E0B" stroke="#070a10" stroke-width="2" />
+                        <text x="64" y="18" text-anchor="middle" fill="#F59E0B" font-family="Inter, sans-serif" font-weight="600" font-size="10">UTARA / KM 5</text>
+                    </svg>
+
+                    <!-- Label Kompas Mini -->
+                    <div class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/5 border border-white/10 flex flex-col items-center justify-center text-[9px] font-bold text-gray-400">
+                        <span>N</span>
+                        <div class="w-0.5 h-2 bg-trail-orange rounded-full"></div>
+                    </div>
+                </div>
+
+                <!-- Catatan Bawah Kartu Peta -->
+                <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs text-gray-400">
+                    <span>Elevasi: <strong class="text-white">+447m / -448m</strong></span>
+                    <span class="text-trail-orange font-semibold">Jember, ID</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. GEAR USED / PERLENGKAPAN LOMBA -->
+        <section class="space-y-4">
+            <div class="flex items-center gap-2 px-1">
+                <i data-lucide="backpack" class="w-5 h-5 text-trail-orange"></i>
+                <h3 class="font-display font-bold text-xl sm:text-2xl uppercase tracking-wide text-white">Gear Used (Perlengkapan Lomba)</h3>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- Sepatu -->
+                <div class="rounded-2xl bg-trail-card border border-white/10 p-5 flex items-center gap-4 hover:border-trail-orange/40 transition-colors shadow-lg">
+                    <div class="w-12 h-12 rounded-xl bg-trail-orange/15 border border-trail-orange/30 flex items-center justify-center flex-shrink-0 text-trail-orange">
+                        <i data-lucide="footprints" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <span class="text-[11px] font-semibold uppercase tracking-wider text-gray-400">Sepatu Trail</span>
+                        <h4 class="font-display font-bold text-2xl text-white tracking-wide">GUMI K2</h4>
+                        <p class="text-xs text-gray-400 mt-0.5">Andalan di lintasan tanah &amp; tanjakan 10K Trail</p>
+                    </div>
+                </div>
+
+                <!-- Jam Tangan -->
+                <div class="rounded-2xl bg-trail-card border border-white/10 p-5 flex items-center gap-4 hover:border-trail-emerald/40 transition-colors shadow-lg">
+                    <div class="w-12 h-12 rounded-xl bg-trail-emerald/15 border border-trail-emerald/30 flex items-center justify-center flex-shrink-0 text-trail-emerald">
+                        <i data-lucide="watch" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <span class="text-[11px] font-semibold uppercase tracking-wider text-gray-400">Jam Tangan GPS</span>
+                        <h4 class="font-display font-bold text-2xl text-white tracking-wide">Amazfit T-Rex</h4>
+                        <p class="text-xs text-gray-400 mt-0.5">Perekam data utama: 11.22 km • 01:16:26</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. GALERI MOMEN LOMBA -->
+        <section class="space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-1">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <i data-lucide="camera" class="w-5 h-5 text-trail-orange"></i>
+                        <h3 class="font-display font-bold text-xl sm:text-2xl uppercase tracking-wide text-white">Dokumentasi &amp; Galeri Momen Lomba</h3>
+                    </div>
+                    <p class="text-xs text-gray-400 mt-0.5">Terorganisir sesuai segmentasi lomba. Klik foto untuk memperbesar (Lightbox) atau muat foto lokal dari perangkat.</p>
+                </div>
+
+                <label class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white text-xs font-semibold cursor-pointer transition-all self-start sm:self-auto">
+                    <i data-lucide="upload" class="w-4 h-4 text-trail-orange"></i>
+                    Muat Foto Lokal
+                    <input type="file" accept="image/*" multiple onchange="handleLocalPhotos(event)" class="hidden">
+                </label>
+            </div>
+
+            <!-- Filter Segmentasi Dokumentasi -->
+            <div class="flex flex-wrap items-center gap-2 px-1">
+                <button onclick="setGalleryFilter('all')" id="filter-all" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-trail-orange text-white shadow transition-all cursor-pointer">
+                    Semua (11)
+                </button>
+                <button onclick="setGalleryFilter('momen')" id="filter-momen" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-trail-card border border-white/10 text-gray-400 hover:text-white transition-all cursor-pointer">
+                    Momen &amp; Tim (5)
+                </button>
+                <button onclick="setGalleryFilter('gear')" id="filter-gear" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-trail-card border border-white/10 text-gray-400 hover:text-white transition-all cursor-pointer">
+                    Gear &amp; Watch (5)
+                </button>
+                <button onclick="setGalleryFilter('result')" id="filter-result" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-trail-card border border-white/10 text-gray-400 hover:text-white transition-all cursor-pointer">
+                    Race Result (1)
+                </button>
+            </div>
+
+            <!-- Grid Dokumentasi -->
+            <div id="galleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </section>
+
+        <!-- Footer Resmi Racelab -->
+        <footer class="pt-4 pb-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-gray-500">
+            <span>© 2026 <strong class="text-gray-300">Jember Trail Run 2026</strong> • BIB M10018</span>
+            <span class="inline-flex items-center gap-1.5">
+                <i data-lucide="activity" class="w-3.5 h-3.5 text-trail-orange"></i>
+                Official <strong class="text-white">Race Result by Racelab</strong>
+            </span>
+        </footer>
+
+    </main>
+
+    <!-- Modal Keterangan Digital Race Result -->
+    <div id="resultModal" onclick="closeResultModalOnBackdrop(event)" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
+        <div class="relative w-full max-w-lg rounded-3xl bg-trail-card border border-white/15 shadow-2xl overflow-hidden">
+            <div class="bg-gradient-to-r from-trail-orange to-amber-600 px-6 py-4 flex items-center justify-between">
+                <div class="flex items-center gap-2 text-white">
+                    <i data-lucide="badge-check" class="w-5 h-5"></i>
+                    <span class="font-display font-extrabold text-xl uppercase tracking-wide">Race Result by Racelab</span>
+                </div>
+                <button onclick="closeResultModal()" class="text-white/80 hover:text-white transition-colors cursor-pointer" aria-label="Tutup">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="p-6 space-y-4">
+                <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                    <div>
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-trail-emerald">Finisher • Finish Strong</p>
+                        <h4 class="font-display font-extrabold text-3xl text-white uppercase">Cahyo Nugroho</h4>
+                        <p class="text-xs text-gray-400">Jember Trail Run 2026 • Kategori 10K</p>
+                    </div>
+                    <div class="text-right">
+                        <span class="text-[10px] font-bold uppercase tracking-widest text-gray-400 block">BIB</span>
+                        <span class="font-display font-extrabold text-3xl text-trail-orange">M10018</span>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-3 text-sm">
+                    <div class="p-3 rounded-xl bg-white/5 border border-white/5">
+                        <span class="text-[11px] text-gray-400 block">Chip Time</span>
+                        <strong class="font-display font-bold text-xl text-white">01:16:26</strong>
+                    </div>
+                    <div class="p-3 rounded-xl bg-white/5 border border-white/5">
+                        <span class="text-[11px] text-gray-400 block">Jarak Tempuh</span>
+                        <strong class="font-display font-bold text-xl text-white">11.22 km</strong>
+                    </div>
+                    <div class="p-3 rounded-xl bg-white/5 border border-white/5">
+                        <span class="text-[11px] text-gray-400 block">Pace Rata-rata</span>
+                        <strong class="font-display font-bold text-xl text-white">06'48"/km</strong>
+                    </div>
+                    <div class="p-3 rounded-xl bg-white/5 border border-white/5">
+                        <span class="text-[11px] text-gray-400 block">Elevation Gain</span>
+                        <strong class="font-display font-bold text-xl text-trail-emerald">+447 m</strong>
+                    </div>
+                    <div class="p-3 rounded-xl bg-white/5 border border-white/5">
+                        <span class="text-[11px] text-gray-400 block">GAP / Pace Terbaik</span>
+                        <strong class="font-display font-bold text-xl text-white">06'01" <span class="text-xs font-sans text-trail-orange">/ 03'42"</span></strong>
+                    </div>
+                    <div class="p-3 rounded-xl bg-white/5 border border-white/5">
+                        <span class="text-[11px] text-gray-400 block">Elevation Loss</span>
+                        <strong class="font-display font-bold text-xl text-sky-400">-448 m</strong>
+                    </div>
+                    <div class="p-3 rounded-xl bg-white/5 border border-white/5">
+                        <span class="text-[11px] text-gray-400 block">Detak Jantung (Avg / Max)</span>
+                        <strong class="font-display font-bold text-xl text-rose-400">181 <span class="text-xs font-sans text-gray-400">/ 206 bpm</span></strong>
+                    </div>
+                    <div class="p-3 rounded-xl bg-white/5 border border-white/5">
+                        <span class="text-[11px] text-gray-400 block">Kalori Terbakar</span>
+                        <strong class="font-display font-bold text-xl text-trail-neon">1.093 kkal</strong>
+                    </div>
+                </div>
+                <div class="p-3.5 rounded-xl bg-trail-dark/70 border border-white/10 text-xs text-gray-300 space-y-1.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-gray-400">Sepatu / Jam GPS:</span>
+                        <span class="font-medium text-white">GUMI K2 • Amazfit T-Rex</span>
+                    </div>
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="text-gray-400">Waktu &amp; Lokasi:</span>
+                        <span class="font-medium text-white">20 Des 2026 • 06.00 WIB • Jember</span>
+                    </div>
+                </div>
+                <div class="pt-2 flex items-center justify-end gap-2">
+                    <button onclick="closeResultModal()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-white transition-colors cursor-pointer">Tutup</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Lightbox Foto -->
+    <div id="lightboxModal" onclick="closeLightboxOnBackdrop(event)" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/90 backdrop-blur-md p-4">
+        <button onclick="closeLightbox()" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer" aria-label="Tutup">
+            <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+        <button onclick="changeLightbox(-1)" class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 z-10 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer" aria-label="Sebelumnya">
+            <i data-lucide="chevron-left" class="w-6 h-6"></i>
+        </button>
+        <div class="max-w-4xl w-full flex flex-col items-center gap-3">
+            <img id="lightboxImage" src="" alt="" class="max-h-[75vh] w-auto max-w-full rounded-2xl border border-white/10 shadow-2xl object-contain bg-trail-card">
+            <div class="text-center">
+                <p id="lightboxCaption" class="text-sm font-medium text-white"></p>
+                <span id="lightboxCounter" class="text-xs text-gray-400"></span>
+            </div>
+        </div>
+        <button onclick="changeLightbox(1)" class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 z-10 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors cursor-pointer" aria-label="Berikutnya">
+            <i data-lucide="chevron-right" class="w-6 h-6"></i>
+        </button>
+    </div>
+
+    <!-- Toast Notifikasi -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl bg-trail-emerald text-trail-dark font-semibold text-xs sm:text-sm shadow-2xl flex items-center gap-2 transition-all duration-300 opacity-0 translate-y-4 pointer-events-none">
+        <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+        <span>Ringkasan hasil lomba berhasil disalin!</span>
+    </div>
+
+    <script>
+        // Inisialisasi ikon Lucide
+        lucide.createIcons();
+
+        // Toggle sumber data Perangkat / Jam vs Strava
+        function setSource(source) {
+            const btnDevice = document.getElementById('btn-source-device');
+            const btnStrava = document.getElementById('btn-source-strava');
+            if (source === 'device') {
+                btnDevice.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all bg-trail-orange text-white shadow cursor-pointer';
+                btnStrava.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-gray-400 hover:text-white cursor-pointer';
+                document.getElementById('stat-distance').innerHTML = '11.22 <span class="text-base font-sans font-medium text-gray-400">km</span>';
+                document.getElementById('note-distance').innerText = 'Strava: 11.21 km';
+                document.getElementById('stat-time').innerText = '01:16:26';
+                document.getElementById('note-time').innerText = 'Chip Time / Olahraga';
+                document.getElementById('stat-pace').innerHTML = '06\'48"<span class="text-sm font-sans font-medium text-gray-400">/km</span>';
+                document.getElementById('note-pace').innerText = 'Strava: 6:49 /km';
+                document.getElementById('stat-elev-gain').innerHTML = '447 <span class="text-base font-sans font-medium text-gray-400">m</span>';
+                document.getElementById('note-elev-gain').innerText = 'Strava: 340 m';
+            } else {
+                btnStrava.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all bg-trail-orange text-white shadow cursor-pointer';
+                btnDevice.className = 'px-3.5 py-1.5 rounded-lg text-xs font-semibold transition-all text-gray-400 hover:text-white cursor-pointer';
+                document.getElementById('stat-distance').innerHTML = '11.21 <span class="text-base font-sans font-medium text-gray-400">km</span>';
+                document.getElementById('note-distance').innerText = 'Perangkat: 11.22 km';
+                document.getElementById('stat-time').innerText = '1j 16m';
+                document.getElementById('note-time').innerText = 'Moving Time (Strava)';
+                document.getElementById('stat-pace').innerHTML = '6:49<span class="text-sm font-sans font-medium text-gray-400">/km</span>';
+                document.getElementById('note-pace').innerText = 'Perangkat: 06\'48"/km';
+                document.getElementById('stat-elev-gain').innerHTML = '340 <span class="text-base font-sans font-medium text-gray-400">m</span>';
+                document.getElementById('note-elev-gain').innerText = 'Perangkat: 447 m';
+            }
+        }
+
+        // Data Galeri untuk Grid & Lightbox (11 Foto dengan Segmentasi)
+        const galleryItems = [
+            {
+                file: 'IMG_9724_compressed.jpg',
+                src: 'IMG_9724_compressed.jpg',
+                category: 'momen',
+                tag: 'Momen 01',
+                title: 'Foto Bersama Tim di Finish',
+                caption: 'Foto Bersama Tim di Finish',
+                accent: 'orange'
+            },
+            {
+                file: 'IMG_9729_compressed.jpg',
+                src: 'IMG_9729_compressed.jpg',
+                category: 'momen',
+                tag: 'Momen 02',
+                title: 'Kebersamaan Pelari Jember Trail Run 2026',
+                caption: 'Kebersamaan Pelari Jember Trail Run 2026',
+                accent: 'orange'
+            },
+            {
+                file: 'IMG_9732_compressed.jpg',
+                src: 'IMG_9732_compressed.jpg',
+                category: 'momen',
+                tag: 'Momen 03',
+                title: 'Momen Finisher di Backdrop Utama',
+                caption: 'Momen Finisher di Backdrop Utama',
+                accent: 'emerald'
+            },
+            {
+                file: 'IMG_9734_compressed.jpg',
+                src: 'IMG_9734_compressed.jpg',
+                category: 'momen',
+                tag: 'Momen 04',
+                title: 'Pose Kompak Pelari 10K Trail',
+                caption: 'Pose Kompak Pelari 10K Trail',
+                accent: 'orange'
+            },
+            {
+                file: 'IMG_9737_compressed.jpg',
+                src: 'IMG_9737_compressed.jpg',
+                category: 'momen',
+                tag: 'Momen 05',
+                title: 'Selfie Finisher — Cahyo Nugroho',
+                caption: 'Selfie Finisher — Cahyo Nugroho',
+                accent: 'emerald'
+            },
+            {
+                file: 'WhatsApp Image 2026-12-21 at 14.28.53 (1).jpeg',
+                src: 'WhatsApp Image 2026-12-21 at 14.28.53 (1).jpeg',
+                category: 'gear',
+                tag: 'Momen 06 • Gear',
+                title: 'Sepatu Trail GUMI K2 Selepas Lintasan',
+                caption: 'Sepatu Trail GUMI K2 Selepas Lintasan',
+                accent: 'orange'
+            },
+            {
+                file: 'WhatsApp Image 2026-12-21 at 14.28.53.jpeg',
+                src: 'WhatsApp Image 2026-12-21 at 14.28.53.jpeg',
+                category: 'gear',
+                tag: 'Momen 07 • Gear',
+                title: 'GUMI K2 & Medali Finisher 10K',
+                caption: 'GUMI K2 & Medali Finisher 10K',
+                accent: 'orange'
+            },
+            {
+                file: 'WhatsApp Image 2026-12-21 at 14.28.54 (1).jpeg',
+                src: 'WhatsApp Image 2026-12-21 at 14.28.54 (1).jpeg',
+                category: 'gear',
+                tag: 'Momen 08 • Watch',
+                title: 'Catatan Waktu Amazfit T-Rex',
+                caption: 'Catatan Waktu Amazfit T-Rex (01:16:26 | 11.22 km)',
+                accent: 'emerald'
+            },
+            {
+                file: 'WhatsApp Image 2026-12-21 at 14.28.54.jpeg',
+                src: 'WhatsApp Image 2026-12-21 at 14.28.54.jpeg',
+                category: 'gear',
+                tag: 'Momen 09 • Race Kit',
+                title: 'Race Kit: BIB M10018 & Amazfit T-Rex',
+                caption: 'Race Kit: BIB M10018 & Amazfit T-Rex',
+                accent: 'orange'
+            },
+            {
+                file: 'IMG_9685_compressed.jpg',
+                src: 'IMG_9685_compressed.jpg',
+                category: 'gear',
+                tag: 'Momen 10 • Finisher Kit',
+                title: 'BIB M10018, M10002, M10013 & Medali 10K',
+                caption: 'BIB M10018, M10002, M10013 & Medali 10K',
+                accent: 'emerald'
+            },
+            {
+                file: 'IMG_9703_compressed.jpg',
+                src: 'IMG_9703_compressed.jpg',
+                category: 'result',
+                tag: 'Momen 11 • Race Result',
+                title: 'Race Result by Racelab — Jember Trail Run 2026',
+                caption: 'Race Result by Racelab — Jember Trail Run 2026 (BIB M10018)',
+                accent: 'emerald',
+                wide: true
+            }
+        ];
+
+        let activeGalleryFilter = 'all';
+
+        function setGalleryFilter(category) {
+            activeGalleryFilter = category;
+            ['all', 'momen', 'gear', 'result'].forEach((cat) => {
+                const btn = document.getElementById(`filter-${cat}`);
+                if (!btn) return;
+                if (cat === category) {
+                    btn.className = 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-trail-orange text-white shadow transition-all cursor-pointer';
+                } else {
+                    btn.className = 'px-3.5 py-1.5 rounded-full text-xs font-semibold bg-trail-card border border-white/10 text-gray-400 hover:text-white transition-all cursor-pointer';
+                }
+            });
+            renderGallery();
+        }
+
+        function createSvgFallback(item) {
+            const accentHex = item.accent === 'emerald' ? '#10B981' : '#FC4C02';
+            const secondaryHex = item.accent === 'emerald' ? '#064E3B' : '#7C2D12';
+            const safeTitle = item.title.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            const safeFile = item.file.replace(/&/g, '&amp;');
+            const svg = `
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+                    <defs>
+                        <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" stop-color="#0B0F19"/>
+                            <stop offset="55%" stop-color="#111827"/>
+                            <stop offset="100%" stop-color="${secondaryHex}"/>
+                        </linearGradient>
+                        <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+                            <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(255,255,255,0.04)" stroke-width="1"/>
+                        </pattern>
+                    </defs>
+                    <rect width="800" height="600" fill="url(#bg)"/>
+                    <rect width="800" height="600" fill="url(#grid)"/>
+                    <path d="M0 440 L180 310 L320 390 L500 240 L670 360 L800 280 L800 600 L0 600 Z" fill="rgba(255,255,255,0.04)"/>
+                    <circle cx="400" cy="230" r="56" fill="rgba(255,255,255,0.06)" stroke="${accentHex}" stroke-width="3"/>
+                    <path d="M372 250 L400 205 L428 250 Z" fill="none" stroke="${accentHex}" stroke-width="4" stroke-linejoin="round"/>
+                    <circle cx="418" cy="212" r="5" fill="${accentHex}"/>
+                    <text x="400" y="340" text-anchor="middle" fill="#F9FAFB" font-family="Inter, sans-serif" font-size="26" font-weight="700">${safeTitle}</text>
+                    <text x="400" y="382" text-anchor="middle" fill="#9CA3AF" font-family="Inter, sans-serif" font-size="16">File lokal belum dimuat: ${safeFile}</text>
+                    <text x="400" y="418" text-anchor="middle" fill="${accentHex}" font-family="Inter, sans-serif" font-size="14" font-weight="600">Klik "Muat Foto Lokal" untuk menampilkan foto asli</text>
+                </svg>
+            `.trim();
+            return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+        }
+
+        function handleImgError(img, index) {
+            img.onerror = null;
+            const item = galleryItems[index];
+            if (item) {
+                img.src = createSvgFallback(item);
+                item.fallbackUsed = true;
+            }
+        }
+
+        function renderGallery() {
+            const grid = document.getElementById('galleryGrid');
+            if (!grid) return;
+
+            const filteredItems = galleryItems
+                .map((item, index) => ({ item, index }))
+                .filter(({ item }) => activeGalleryFilter === 'all' || item.category === activeGalleryFilter);
+
+            grid.innerHTML = filteredItems.map(({ item, index }) => {
+                const tagColor = item.accent === 'emerald' ? 'text-trail-emerald' : 'text-trail-orange';
+                const spanClass = item.wide && activeGalleryFilter === 'all' ? 'sm:col-span-2 lg:col-span-3 lg:aspect-[21/9]' : '';
+
+                // Kartu khusus untuk IMG_9703_compressed.jpg dengan Overlay Bar Race Result di Bawah (Bottom) & Tombol Download
+                if (item.file === 'IMG_9703_compressed.jpg') {
+                    return [
+                        '<div class="group relative aspect-[4/3] sm:aspect-[16/10] ' + spanClass + ' rounded-2xl overflow-hidden bg-trail-card border border-white/10 hover:border-trail-orange/60 transition-all shadow-2xl">',
+                        '  <img src="' + item.src + '" alt="' + item.caption + '" data-index="' + index + '" onerror="handleImgError(this, ' + index + ')" onclick="openLightbox(' + index + ')" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 cursor-pointer">',
+                        '  <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent pointer-events-none"></div>',
+                        '  <div class="absolute top-3 left-3 sm:top-5 sm:left-5 z-20 pointer-events-none">',
+                        '    <span class="text-[10px] font-bold tracking-wider uppercase ' + tagColor + ' bg-black/50 backdrop-blur-sm border border-white/10 px-2.5 py-1 rounded-full">' + item.tag + '</span>',
+                        '  </div>',
+                        '  <div class="absolute top-3 right-3 sm:top-5 sm:right-5 z-30 flex items-center gap-2">',
+                        '    <button onclick="downloadRaceResultPhoto(' + index + ', event)" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-trail-orange hover:bg-trail-orangeHover text-white text-xs font-bold shadow-lg transition-all active:scale-95 cursor-pointer" title="Download Foto dengan Overlay Race Result">',
+                        '      <i data-lucide="download" class="w-3.5 h-3.5"></i>',
+                        '      <span class="hidden sm:inline">Download</span>',
+                        '    </button>',
+                        '    <button onclick="openLightbox(' + index + ')" class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-black/55 hover:bg-black/75 border border-white/20 text-white transition-all cursor-pointer" title="Perbesar Foto">',
+                        '      <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>',
+                        '    </button>',
+                        '  </div>',
+                        '  <div class="absolute inset-x-3 bottom-3 sm:inset-x-5 sm:bottom-5 z-20 rounded-xl bg-gradient-to-r from-black/80 via-black/60 to-black/35 backdrop-blur-md border border-white/20 p-3 sm:p-4 shadow-2xl pointer-events-none">',
+                        '    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4">',
+                        '      <div class="min-w-0">',
+                        '        <div class="flex items-center gap-2 mb-0.5">',
+                        '          <span class="text-[9px] sm:text-[10px] font-bold tracking-widest uppercase text-trail-orange">RACELAB</span>',
+                        '          <span class="text-[9px] sm:text-[10px] font-bold tracking-wider uppercase text-white/80">• BIB M10018</span>',
+                        '        </div>',
+                        '        <div class="font-display font-extrabold text-lg sm:text-2xl text-white uppercase tracking-wide leading-tight truncate">CAHYO NUGROHO</div>',
+                        '        <div class="text-[9px] sm:text-[10px] font-semibold uppercase tracking-widest text-white/75 mt-0.5">JEMBER TRAIL RUN 2026</div>',
+                        '      </div>',
+                        '      <div class="grid grid-cols-4 gap-1.5 sm:gap-2 flex-shrink-0">',
+                        '        <div class="rounded-lg bg-white/15 border border-white/20 px-2 py-1.5 text-center">',
+                        '          <div class="text-[7px] sm:text-[8px] uppercase tracking-wider text-white/80">Finish</div>',
+                        '          <div class="font-display font-extrabold text-sm sm:text-lg text-white leading-tight">01:16:26</div>',
+                        '        </div>',
+                        '        <div class="rounded-lg bg-white/15 border border-white/20 px-2 py-1.5 text-center">',
+                        '          <div class="text-[7px] sm:text-[8px] uppercase tracking-wider text-white/80">Pace</div>',
+                        '          <div class="font-display font-bold text-sm sm:text-lg text-white leading-tight">06\'48"</div>',
+                        '        </div>',
+                        '        <div class="rounded-lg bg-white/15 border border-white/20 px-2 py-1.5 text-center">',
+                        '          <div class="text-[7px] sm:text-[8px] uppercase tracking-wider text-white/80">Race</div>',
+                        '          <div class="font-display font-bold text-sm sm:text-lg text-white leading-tight">10K</div>',
+                        '        </div>',
+                        '        <div class="rounded-lg bg-white/15 border border-white/20 px-2 py-1.5 text-center">',
+                        '          <div class="text-[7px] sm:text-[8px] uppercase tracking-wider text-white/80">Elev</div>',
+                        '          <div class="font-display font-extrabold text-sm sm:text-lg text-trail-emerald leading-tight">+447M</div>',
+                        '        </div>',
+                        '      </div>',
+                        '    </div>',
+                        '    <div class="mt-2.5 h-1 w-full rounded-full bg-trail-orange"></div>',
+                        '  </div>',
+                        '</div>'
+                    ].join('\n');
+                }
+
+                const padClass = item.wide && activeGalleryFilter === 'all' ? 'sm:p-6' : '';
+                return [
+                    '<div onclick="openLightbox(' + index + ')" class="group relative aspect-[4/3] ' + spanClass + ' rounded-2xl overflow-hidden bg-trail-card border border-white/10 cursor-pointer hover:border-trail-orange/60 transition-all shadow-lg">',
+                    '  <img src="' + item.src + '" alt="' + item.caption + '" data-index="' + index + '" onerror="handleImgError(this, ' + index + ')" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">',
+                    '  <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent opacity-90 group-hover:opacity-100 transition-opacity flex flex-col justify-end p-4 ' + padClass + '">',
+                    '    <span class="text-[10px] font-bold tracking-wider uppercase ' + tagColor + ' mb-0.5">' + item.tag + '</span>',
+                    '    <p class="text-xs sm:text-sm font-medium text-white leading-snug">' + item.caption + '</p>',
+                    '  </div>',
+                    '</div>'
+                ].join('\n');
+            }).join('');
+
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+        }
+
+        // Menggabungkan foto IMG_9703_compressed.jpg dengan overlay bar Race Result di bagian bawah (bottom) dan mengunduhnya sebagai PNG
+        function downloadRaceResultPhoto(index, event) {
+            if (event) event.stopPropagation();
+            const item = galleryItems[index];
+            const img = new Image();
+            img.crossOrigin = 'anonymous';
+            img.onload = function() {
+                const canvas = document.createElement('canvas');
+                const w = img.naturalWidth || 1200;
+                const h = img.naturalHeight || 800;
+                canvas.width = w;
+                canvas.height = h;
+                const ctx = canvas.getContext('2d');
+
+                // Gambar foto utama
+                ctx.drawImage(img, 0, 0, w, h);
+
+                // Overlay gelap tipis di bagian bawah agar teks kontras
+                const grad = ctx.createLinearGradient(0, h * 0.55, 0, h);
+                grad.addColorStop(0, 'rgba(0,0,0,0)');
+                grad.addColorStop(1, 'rgba(0,0,0,0.68)');
+                ctx.fillStyle = grad;
+                ctx.fillRect(0, 0, w, h);
+
+                // Dimensi bar overlay bawah proporsional terhadap ukuran foto
+                const scale = Math.min(w, h) / 600;
+                const pad = 26 * scale;
+                const cardW = w - pad * 2;
+                const cardH = 112 * scale;
+                const cardX = pad;
+                const cardY = h - cardH - pad;
+
+                // Background bar glass dengan transparansi gelap gradasi
+                const barGrad = ctx.createLinearGradient(cardX, cardY, cardX + cardW, cardY + cardH);
+                barGrad.addColorStop(0, 'rgba(0, 0, 0, 0.82)');
+                barGrad.addColorStop(0.55, 'rgba(0, 0, 0, 0.60)');
+                barGrad.addColorStop(1, 'rgba(0, 0, 0, 0.35)');
+                ctx.fillStyle = barGrad;
+                ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+                ctx.lineWidth = 1.5 * scale;
+                ctx.beginPath();
+                ctx.roundRect(cardX, cardY, cardW, cardH, 14 * scale);
+                ctx.fill();
+                ctx.stroke();
+
+                // Sisi kiri: Brand RACELAB, BIB, Nama & Event
+                ctx.fillStyle = '#FC4C02';
+                ctx.font = `700 ${11 * scale}px Inter, sans-serif`;
+                ctx.textAlign = 'left';
+                ctx.fillText('RACELAB  •  BIB M10018', cardX + 20 * scale, cardY + 26 * scale);
+
+                ctx.fillStyle = '#FFFFFF';
+                ctx.font = `800 ${26 * scale}px "Barlow Condensed", sans-serif`;
+                ctx.fillText('CAHYO NUGROHO', cardX + 20 * scale, cardY + 58 * scale);
+
+                ctx.fillStyle = 'rgba(255,255,255,0.78)';
+                ctx.font = `600 ${10 * scale}px Inter, sans-serif`;
+                ctx.fillText('JEMBER TRAIL RUN 2026', cardX + 20 * scale, cardY + 78 * scale);
+
+                // Sisi kanan: 4 kotak statistik sejajar horizontal
+                const stats = [
+                    { label: 'FINISH', value: '01:16:26', color: '#FFFFFF' },
+                    { label: 'PACE', value: "06'48\"", color: '#FFFFFF' },
+                    { label: 'RACE', value: '10K', color: '#FFFFFF' },
+                    { label: 'ELEV GAIN', value: '+447 M', color: '#10B981' }
+                ];
+                const boxGap = 10 * scale;
+                const boxW = Math.min(115 * scale, (cardW * 0.56 - boxGap * 3) / 4);
+                const boxH = 58 * scale;
+                const totalStatsW = boxW * 4 + boxGap * 3;
+                const startX = cardX + cardW - totalStatsW - 20 * scale;
+                const boxY = cardY + 20 * scale;
+
+                stats.forEach((st, i) => {
+                    const bx = startX + i * (boxW + boxGap);
+                    ctx.fillStyle = 'rgba(255,255,255,0.16)';
+                    ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+                    ctx.lineWidth = 1 * scale;
+                    ctx.beginPath();
+                    ctx.roundRect(bx, boxY, boxW, boxH, 8 * scale);
+                    ctx.fill();
+                    ctx.stroke();
+
+                    ctx.fillStyle = 'rgba(255,255,255,0.78)';
+                    ctx.font = `600 ${9 * scale}px Inter, sans-serif`;
+                    ctx.textAlign = 'center';
+                    ctx.fillText(st.label, bx + boxW / 2, boxY + 18 * scale);
+
+                    ctx.fillStyle = st.color;
+                    ctx.font = `800 ${19 * scale}px "Barlow Condensed", sans-serif`;
+                    ctx.fillText(st.value, bx + boxW / 2, boxY + 44 * scale);
+                });
+
+                // Aksen oranye bawah bar
+                ctx.fillStyle = '#FC4C02';
+                ctx.fillRect(cardX + 20 * scale, cardY + cardH - 13 * scale, cardW - 40 * scale, 4 * scale);
+
+                // Unduh file PNG
+                const link = document.createElement('a');
+                link.download = 'RaceResult-CahyoNugroho-M10018.png';
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            };
+            img.src = item.fallbackUsed ? createSvgFallback(item) : item.src;
+        }
+
+        function handleLocalPhotos(event) {
+            const files = Array.from(event.target.files || []);
+            if (files.length === 0) return;
+
+            files.forEach((file, idx) => {
+                const objectUrl = URL.createObjectURL(file);
+                const matchIndex = galleryItems.findIndex(item => item.file.toLowerCase() === file.name.toLowerCase());
+                if (matchIndex !== -1) {
+                    galleryItems[matchIndex].src = objectUrl;
+                    galleryItems[matchIndex].fallbackUsed = false;
+                } else if (idx < galleryItems.length) {
+                    galleryItems[idx].src = objectUrl;
+                    galleryItems[idx].fallbackUsed = false;
+                } else {
+                    galleryItems.push({
+                        file: file.name,
+                        src: objectUrl,
+                        tag: `Momen ${String(galleryItems.length + 1).padStart(2, '0')}`,
+                        title: file.name,
+                        caption: `Foto lomba: ${file.name}`,
+                        accent: 'orange'
+                    });
+                }
+            });
+
+            renderGallery();
+            const toast = document.getElementById('toast');
+            if (toast) {
+                toast.querySelector('span').innerText = `${files.length} foto berhasil dimuat ke galeri!`;
+                showToast();
+                setTimeout(() => {
+                    toast.querySelector('span').innerText = 'Ringkasan hasil lomba berhasil disalin!';
+                }, 3200);
+            }
+        }
+
+        let currentLightboxIndex = 0;
+
+        function openLightbox(index) {
+            currentLightboxIndex = index;
+            updateLightboxContent();
+            const modal = document.getElementById('lightboxModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            const modal = document.getElementById('lightboxModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        function closeLightboxOnBackdrop(event) {
+            if (event.target.id === 'lightboxModal') {
+                closeLightbox();
+            }
+        }
+
+        function changeLightbox(direction) {
+            currentLightboxIndex = (currentLightboxIndex + direction + galleryItems.length) % galleryItems.length;
+            updateLightboxContent();
+        }
+
+        function updateLightboxContent() {
+            const item = galleryItems[currentLightboxIndex];
+            const img = document.getElementById('lightboxImage');
+            img.src = item.fallbackUsed ? createSvgFallback(item) : item.src;
+            img.alt = item.caption;
+            img.onerror = function() {
+                this.onerror = null;
+                this.src = createSvgFallback(item);
+            };
+            document.getElementById('lightboxCaption').innerText = item.caption;
+            document.getElementById('lightboxCounter').innerText = `${currentLightboxIndex + 1} / ${galleryItems.length}`;
+        }
+
+        document.addEventListener('keydown', (e) => {
+            const modal = document.getElementById('lightboxModal');
+            const resultModal = document.getElementById('resultModal');
+            if (!modal.classList.contains('hidden')) {
+                if (e.key === 'Escape') closeLightbox();
+                if (e.key === 'ArrowLeft') changeLightbox(-1);
+                if (e.key === 'ArrowRight') changeLightbox(1);
+            } else if (resultModal && !resultModal.classList.contains('hidden')) {
+                if (e.key === 'Escape') closeResultModal();
+            }
+        });
+
+        // Modal Digital Race Result
+        function openResultModal() {
+            const modal = document.getElementById('resultModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeResultModal() {
+            const modal = document.getElementById('resultModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        function closeResultModalOnBackdrop(event) {
+            if (event.target.id === 'resultModal') {
+                closeResultModal();
+            }
+        }
+
+        // Bagikan Hasil ke Clipboard
+        function shareResult() {
+            const text = `🏁 OFFICIAL RACE RESULT - Jember Trail Run 2026\n` +
+                         `👤 Finisher: Cahyo Nugroho (#M10018)\n` +
+                         `🏃 Kategori: Kategori 10K (10K Trail)\n` +
+                         `📏 Jarak: 11.22 km\n` +
+                         `⏱️ Waktu: 01:16:26\n` +
+                         `⚡ Avg Pace: 06'48"/km (GAP: 06'01"/km)\n` +
+                         `⛰️ Elevasi Gain: 447 m\n` +
+                         `📅 20 Des 2026 • Jember, Jawa Timur`;
+
+            // Fallback copy yang kompatibel dengan iframe
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast();
+            } catch (err) {
+                console.error('Gagal menyalin teks', err);
+            }
+            document.body.removeChild(textarea);
+        }
+
+        function showToast() {
+            const toast = document.getElementById('toast');
+            toast.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+            toast.classList.add('opacity-100', 'translate-y-0');
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 3000);
+        }
+        // Inisialisasi Galeri & Grafik Profil Pace (Chart.js)
+        window.addEventListener('DOMContentLoaded', () => {
+            renderGallery();
+            const ctx = document.getElementById('paceChart').getContext('2d');
+            
+            const gradient = ctx.createLinearGradient(0, 0, 0, 260);
+            gradient.addColorStop(0, 'rgba(56, 189, 248, 0.45)');
+            gradient.addColorStop(1, 'rgba(56, 189, 248, 0.0)');
+
+            // Labels waktu dari 00:00 hingga 01:16:26
+            const labels = ['00:00', '08:00', '16:00', '24:00', '32:00', '40:00', '48:00', '56:00', '01:04:00', '01:12:00', '01:16:26'];
+            // Data dalam menit desimal (nilai lebih kecil = lebih cepat)
+            // Puncak tercepat ~3.7 (03'42"), rata-rata ~6.8 (06'48")
+            const paceData = [5.2, 5.8, 6.2, 8.4, 9.8, 7.1, 4.9, 5.6, 5.4, 5.9, 3.7];
+
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Pace (mnt/km)',
+                        data: paceData,
+                        borderColor: '#38BDF8',
+                        borderWidth: 2.5,
+                        backgroundColor: gradient,
+                        fill: true,
+                        tension: 0.4,
+                        pointRadius: 3,
+                        pointBackgroundColor: '#0B0F19',
+                        pointBorderColor: '#38BDF8',
+                        pointBorderWidth: 2,
+                        pointHoverRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: '#111827',
+                            titleColor: '#9CA3AF',
+                            bodyColor: '#FFFFFF',
+                            borderColor: 'rgba(255,255,255,0.1)',
+                            borderWidth: 1,
+                            callbacks: {
+                                label: function(context) {
+                                    const val = context.raw;
+                                    const mins = Math.floor(val);
+                                    const secs = Math.round((val - mins) * 60).toString().padStart(2, '0');
+                                    return `Pace: ${mins}'${secs}" /km`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            reverse: false, // Dimulai dari bawah ke atas: 03'00" di bawah, 20'00" di atas
+                            min: 3.0,
+                            max: 20.0,
+                            grid: { color: 'rgba(255,255,255,0.05)' },
+                            afterBuildTicks: (axis) => {
+                                axis.ticks = [
+                                    { value: 3 },
+                                    { value: 6 },
+                                    { value: 10 },
+                                    { value: 15 },
+                                    { value: 20 }
+                                ];
+                            },
+                            ticks: {
+                                color: '#9CA3AF',
+                                font: { size: 11 },
+                                callback: (v) => {
+                                    const mins = Math.floor(v).toString().padStart(2, '0');
+                                    const secs = Math.round((v - Math.floor(v)) * 60).toString().padStart(2, '0');
+                                    return `${mins}'${secs}"`;
+                                }
+                            }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: {
+                                color: '#9CA3AF',
+                                font: { size: 10 },
+                                maxRotation: 0,
+                                autoSkip: true
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
